@@ -21,8 +21,8 @@
     "@solidjs/web": "^2.0.3",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/charts": "^1.5.0",
-    "@ui-sdk/core": "0.1.0-beta.10",
-    "@ui-sdk/solid": "0.1.0-beta.10",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/solid": "0.1.0-beta.26",
     "shiki": "^4.6.0",
     "solid-js": "^2.0.3",
     "tailwindcss": "^4.1.18"
