@@ -338,6 +338,28 @@ const SVG_ATTR_MAP = [
   ['autofocus', 'autoFocus'],
 ]
 
+const REACT_HELPERS = {
+  omit: `function omit<T extends object, const K extends readonly (keyof T)[]>(
+  obj: T,
+  ...keys: K
+): Omit<T, K[number]> {
+  const copy = { ...obj }
+  for (const key of keys) delete copy[key]
+  return copy
+}`,
+  Show: `function Show(props: { when: unknown; children: ReactNode }) {
+  return props.when ? props.children : null
+}`,
+  For: `function For<T>(props: {
+  each: readonly T[]
+  children: (item: T) => ReactNode
+}) {
+  return props.each.map((item, index) => (
+    <Fragment key={index}>{props.children(item)}</Fragment>
+  ))
+}`,
+}
+
 /**
  * Generates an idiomatic React 19 `.tsx` wrapper from the canonical Solid `.tsx` source.
  * Guarantees 0 TypeScript syntax errors.
@@ -355,12 +377,16 @@ function generateReactSource(slug, solidSource, analysis) {
         .map((s) => s.trim())
         .filter(Boolean)
         .map((s) => (s === 'JSX' ? 'ReactNode' : s))
-      const unique = [...new Set(items)]
+      const attributeTypes = [
+        ...solidSource.matchAll(/\bJSX\.(\w+Attributes)\b/g),
+      ].map((match) => match[1])
+      if (/<(Show|For)\b/.test(solidSource)) items.push('ReactNode')
+      const unique = [...new Set([...items, ...attributeTypes])]
       return `import type { ${unique.join(', ')} } from 'react'`
     },
   )
 
-  let needsOmitHelper = false
+  const helpers = []
   out = out.replace(
     /import \{([^}]+)\} from ['"]solid-js['"]\n?/g,
     (_, names) => {
@@ -368,8 +394,9 @@ function generateReactSource(slug, solidSource, analysis) {
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean)
-      if (items.includes('omit')) needsOmitHelper = true
-      const reactItems = items.filter((s) => s !== 'omit')
+      helpers.push(...items.filter((s) => s in REACT_HELPERS))
+      const reactItems = items.filter((s) => !(s in REACT_HELPERS))
+      if (items.includes('For')) reactItems.push('Fragment')
       if (reactItems.length === 0) return ''
       return `import { ${reactItems.join(', ')} } from 'react'\n`
     },
@@ -377,6 +404,11 @@ function generateReactSource(slug, solidSource, analysis) {
 
   // 2. Replace Solid JSX types with ReactNode
   out = out.replace(/\bJSX\.Element\b/g, 'ReactNode')
+  out = out.replace(/\bJSX\.(\w+Attributes)\b/g, '$1')
+  out = out.replace(
+    /createContext<([^>]+)>\(\)/g,
+    'createContext<$1 | undefined>(undefined)',
+  )
 
   // 3. Convert Solid `class` prop references to React `className`
   out = out.replace(/'class'/g, "'className'")
@@ -402,18 +434,16 @@ function generateReactSource(slug, solidSource, analysis) {
     out = out.replace(new RegExp(`(\\s)${kebab}=`, 'g'), `$1${camel}=`)
   }
 
-  // 6. Add tiny local omit helper if used (keeps generic signatures 100% intact)
-  const omitHelper = needsOmitHelper
-    ? `\nfunction omit<T extends object, const K extends readonly (keyof T)[]>(\n  obj: T,\n  ...keys: K\n): Omit<T, K[number]> {\n  const copy = { ...obj }\n  for (const key of keys) delete copy[key]\n  return copy\n}\n`
-    : ''
-
-  // Insert omit helper right after the CSS import
-  if (omitHelper) {
+  // 6. Insert the local helpers this file uses right after the CSS import
+  if (helpers.length > 0) {
+    const helperSource = helpers
+      .map((name) => `\n${REACT_HELPERS[name]}\n`)
+      .join('')
     const cssImportRe = new RegExp(`import ['"]\\.\\/${slug}\\.css['"]\\n?`)
     if (cssImportRe.test(out)) {
-      out = out.replace(cssImportRe, (m) => `${m}${omitHelper}`)
+      out = out.replace(cssImportRe, (m) => `${m}${helperSource}`)
     } else {
-      out = `${omitHelper}\n${out}`
+      out = `${helperSource}\n${out}`
     }
   }
 

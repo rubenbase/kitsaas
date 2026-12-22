@@ -8,9 +8,11 @@ import {
   useState,
   type AnchorHTMLAttributes,
   type ButtonHTMLAttributes,
+  type ComponentProps,
   type HTMLAttributes,
   type InputHTMLAttributes,
   type LiHTMLAttributes,
+  type ReactElement,
   type ReactNode,
 } from 'react'
 import type { StateOf } from '@ui-sdk/core'
@@ -163,7 +165,7 @@ export function SidebarProvider({
     [handle, shortcut, sidebarConfig, snapshot],
   )
 
-  const element = usePart(handle, 'provider', undefined, { ...rest, children }, 'div')
+  const element = usePart(handle, 'provider', {}, { ...rest, children }, 'div')
 
   return (
     <SidebarContext.Provider value={ctx}>{element}</SidebarContext.Provider>
@@ -273,7 +275,7 @@ export type SidebarInsetProps = PartProps<'main', InsetSlotState> & {
 
 export function SidebarInset({ as = 'main', ...rest }: SidebarInsetProps) {
   const sidebar = useSidebar()
-  return usePart(sidebar._handle, 'inset', undefined, rest, as)
+  return usePart(sidebar._handle, 'inset', {}, rest, as)
 }
 
 export type SidebarInputProps = InputHTMLAttributes<HTMLInputElement>
@@ -386,10 +388,9 @@ export function SidebarMenuButton({
 }: SidebarMenuButtonProps) {
   const sidebar = useContext(SidebarContext)
 
-  const renderControl = (extra?: Record<string, unknown>) => {
+  const renderControl = (controlProps: Record<string, unknown>) => {
     const merged = {
-      ...rest,
-      ...extra,
+      ...controlProps,
       'data-slot': 'sidebar-menu-button',
       'data-variant': variant,
       'data-size': size,
@@ -425,14 +426,13 @@ export function SidebarMenuButton({
     sidebar!.state === 'collapsed' &&
     sidebar!.collapsible === 'icon'
 
-  if (!showTooltip) return renderControl()
+  if (!showTooltip) return renderControl(rest)
 
   return (
     <Tooltip>
       <TooltipTrigger
-        render={(triggerProps) =>
-          renderControl(triggerProps as unknown as Record<string, unknown>)
-        }
+        {...(rest as ComponentProps<typeof TooltipTrigger>)}
+        render={(triggerProps) => renderControl(triggerProps) as ReactElement}
       />
       <TooltipContent side={sidebar?.side === 'right' ? 'left' : 'right'}>
         {tooltip}
