@@ -69,21 +69,6 @@ export function getFrameworkMeta(id: TargetFramework) {
   )
 }
 
-export function formatComponentsJson(
-  framework: TargetFramework,
-  origin = 'https://kitsaas.com',
-): string {
-  return JSON.stringify(
-    {
-      registries: {
-        '@kitsaas': `${origin}/r/${framework}/{name}.json`,
-      },
-    },
-    null,
-    2,
-  )
-}
-
 function readStoredPackageManager(): PackageManager {
   if (typeof window === 'undefined') return 'pnpm'
   try {
