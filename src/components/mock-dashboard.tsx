@@ -12,7 +12,7 @@ import {
  * ---------------------------------------------------------------------------
  * MOCK CONTENT — safe to delete.
  *
- * To remove everything: delete this file and `src/routes/usage.tsx`.
+ * To remove everything: delete this file and `src/components/announcement.tsx`.
  * The shell (header + tab bar + main) lives in `src/components/app-shell.tsx`.
  * ---------------------------------------------------------------------------
  */
