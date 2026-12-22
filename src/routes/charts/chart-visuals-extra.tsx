@@ -11,6 +11,7 @@ import {
   type ChartCurve,
   type DomChartDefinition,
 } from '@tanstack/charts'
+import { decorative } from '@tanstack/charts/mark/decorative'
 import { sankeyDiagram } from '@tanstack/charts/network/sankey'
 import { pie, polar, radialArc } from '@tanstack/charts/polar'
 import { linearRegressionY } from '@tanstack/charts/regression'
@@ -500,16 +501,18 @@ function HeatmapVariantChart(props: {
             inset: 1.5,
             radius: 3,
           }),
-          text(evalMatrix, {
-            x: 'task',
-            y: 'model',
-            key: (c) => `${c.model}-${c.task}`,
-            text: 'score',
-            fill: (c) =>
-              c.score >= 85 ? 'var(--v2-background-bg-base)' : 'var(--v2-text-text-base)',
-            fontSize: 11,
-            fontWeight: 560,
-          }),
+          decorative(
+            text(evalMatrix, {
+              x: 'task',
+              y: 'model',
+              key: (c) => `${c.model}-${c.task}`,
+              text: 'score',
+              fill: (c) =>
+                c.score >= 85 ? 'var(--v2-background-bg-base)' : 'var(--v2-text-text-base)',
+              fontSize: 11,
+              fontWeight: 560,
+            }),
+          ),
         ],
         scales: {
           x: { scale: () => scaleBand<string>().domain(tasks).padding(0) },
@@ -668,15 +671,17 @@ function FunnelBarsChart(props: { title: string }) {
           radius: { end: 4 },
           states: focusDim,
         }),
-        text(funnelStages, {
-          x: 'value',
-          y: 'stage',
-          text: (d) => pct(d.value),
-          anchor: 'start',
-          dx: 6,
-          fill: 'var(--v2-text-text-weak, var(--v2-text-text-base))',
-          fontSize: 11,
-        }),
+        decorative(
+          text(funnelStages, {
+            x: 'value',
+            y: 'stage',
+            text: (d) => pct(d.value),
+            anchor: 'start',
+            dx: 6,
+            fill: 'var(--v2-text-text-weak, var(--v2-text-text-base))',
+            fontSize: 11,
+          }),
+        ),
       ],
       scales: {
         x: { scale: scaleLinear().domain([0, funnelTop * 1.18]), axis: false },
@@ -844,6 +849,7 @@ function sankeyDefinition(
     ],
     scales: { x: null, y: null },
     guides: false,
+    focusRing: false,
     layout: { margin: 0 },
   })
 }
@@ -1241,6 +1247,7 @@ const definition = defineChart({
   ],
   scales: { x: null, y: null },
   guides: false,
+  focusRing: false,
 })
 
 export function SankeyExample() {

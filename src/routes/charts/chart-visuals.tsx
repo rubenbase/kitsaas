@@ -12,6 +12,7 @@ import {
   text,
   type DomChartDefinition,
 } from '@tanstack/charts'
+import { decorative } from '@tanstack/charts/mark/decorative'
 import {
   angleGrid,
   pie,
@@ -382,18 +383,22 @@ function AreaVariantChart(props: {
             stroke: 'none',
             layout: stack(),
           }),
-          lineY(monthlyTraffic, {
-            x: 'month',
-            y: 'desktop',
-            stroke: 'var(--chart-1)',
-            strokeWidth: 1.75,
-          }),
-          lineY(monthlyTraffic, {
-            x: 'month',
-            y: (d) => d.desktop + d.mobile,
-            stroke: 'var(--chart-2)',
-            strokeWidth: 1.75,
-          }),
+          decorative(
+            lineY(monthlyTraffic, {
+              x: 'month',
+              y: 'desktop',
+              stroke: 'var(--chart-1)',
+              strokeWidth: 1.75,
+            }),
+          ),
+          decorative(
+            lineY(monthlyTraffic, {
+              x: 'month',
+              y: (d) => d.desktop + d.mobile,
+              stroke: 'var(--chart-2)',
+              strokeWidth: 1.75,
+            }),
+          ),
           opencodeCrosshair(),
         ],
         scales: {
@@ -922,14 +927,16 @@ function LineVariantChart(props: {
         : []),
       ...(props.mode === 'label'
         ? [
-            text(monthlyTraffic, {
-              x: 'month',
-              y: 'desktop',
-              text: (d) => `${d.desktop}`,
-              dy: -10,
-              fontSize: 10.5,
-              fill: 'var(--v2-text-text-muted)',
-            }),
+            decorative(
+              text(monthlyTraffic, {
+                x: 'month',
+                y: 'desktop',
+                text: (d) => `${d.desktop}`,
+                dy: -10,
+                fontSize: 10.5,
+                fill: 'var(--v2-text-text-muted)',
+              }),
+            ),
           ]
         : []),
       opencodeCrosshair(),
