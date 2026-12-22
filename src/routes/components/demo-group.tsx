@@ -11,6 +11,7 @@ import {
 export type ComponentDocContextValue = {
   slug: () => string
   demoSource: () => string | null
+  hasSnippet: (label: string) => boolean
 }
 
 export const ComponentDocContext =
@@ -38,8 +39,8 @@ export function Group(props: GroupProps) {
   const ctx = useContext(ComponentDocContext)
 
   const snippet = createMemo(() => {
-    const source = ctx?.demoSource() ?? null
-    return extractGroupSnippet(source, props.label)
+    if (!ctx?.hasSnippet(props.label)) return null
+    return extractGroupSnippet(ctx.demoSource(), props.label) ?? ''
   })
 
   const filename = () => {

@@ -59,13 +59,10 @@ export {
   type TargetFramework,
 } from './preferences'
 export { createSlugger, slugify } from './slug'
+export { extractGroupSnippet, type ComponentMeta } from './component-meta'
 export {
-  extractComponentMeta,
-  extractGroupSnippet,
-  loadComponentSources,
+  loadDemoSource,
   loadRegistryItem,
-  type ComponentMeta,
-  type ComponentSources,
   type RegistryItemFile,
   type RegistryItemJson,
 } from './sources'
