@@ -392,14 +392,14 @@ export function SidebarGroupAction(props: SidebarGroupActionProps) {
   const rest = omit(props, 'render', 'type')
 
   if (props.render) {
-    return props.render(merge({ 'data-slot': 'sidebar-group-action' }, rest))
+    return props.render(merge(rest, { 'data-slot': 'sidebar-group-action' }))
   }
 
   return (
     <button
       type={props.type ?? 'button'}
-      data-slot="sidebar-group-action"
       {...rest}
+      data-slot="sidebar-group-action"
     />
   )
 }
@@ -561,12 +561,12 @@ export function SidebarMenuAction(props: SidebarMenuActionProps) {
 
   const attrs = merge(
     {
-      'data-slot': 'sidebar-menu-action',
       get 'data-show-on-hover'() {
         return props.showOnHover ? '' : undefined
       },
     },
     rest,
+    { 'data-slot': 'sidebar-menu-action' },
   )
 
   if (props.render) {

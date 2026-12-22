@@ -333,8 +333,8 @@ export function SidebarGroupAction({
   type = 'button',
   ...rest
 }: SidebarGroupActionProps) {
-  if (render) return render({ 'data-slot': 'sidebar-group-action', ...rest })
-  return <button type={type} data-slot="sidebar-group-action" {...rest} />
+  if (render) return render({ ...rest, 'data-slot': 'sidebar-group-action' })
+  return <button type={type} {...rest} data-slot="sidebar-group-action" />
 }
 
 export type SidebarGroupContentProps = HTMLAttributes<HTMLDivElement>
@@ -453,9 +453,9 @@ export function SidebarMenuAction({
   ...rest
 }: SidebarMenuActionProps) {
   const attrs = {
-    'data-slot': 'sidebar-menu-action',
     'data-show-on-hover': showOnHover ? '' : undefined,
     ...rest,
+    'data-slot': 'sidebar-menu-action',
   }
   if (render) return render(attrs)
   return <button type={type} {...attrs} />

@@ -143,7 +143,7 @@ export const SidebarMenuBadge = slotDiv('SidebarMenuBadge', 'sidebar-menu-badge'
 export const SidebarGroupAction = defineComponent({
   name: 'SidebarGroupAction',
   setup(_, { attrs, slots }) {
-    return () => h('button', { type: 'button', 'data-slot': 'sidebar-group-action', ...attrs }, slots.default?.())
+    return () => h('button', { type: 'button', ...attrs, 'data-slot': 'sidebar-group-action' }, slots.default?.())
   },
 })
 
@@ -209,9 +209,9 @@ export const SidebarMenuAction = defineComponent({
         'button',
         {
           type: 'button',
-          'data-slot': 'sidebar-menu-action',
           'data-show-on-hover': props.showOnHover ? '' : undefined,
           ...attrs,
+          'data-slot': 'sidebar-menu-action',
         },
         slots.default?.(),
       )
