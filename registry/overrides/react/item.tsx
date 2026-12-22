@@ -72,7 +72,7 @@ export type ItemGroupProps = ComponentProps<"div"> & {
 
 function RovingGroup({ loop, ...props }: Omit<ItemGroupProps, "roving">) {
   const handle = usePrimitive(itemGroupPrimitive, { loop });
-  return usePart(handle, "root", undefined, props as never, "div");
+  return usePart(handle, "root", {}, props as never, "div");
 }
 
 export function ItemGroup({ roving = false, ...props }: ItemGroupProps) {

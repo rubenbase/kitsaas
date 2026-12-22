@@ -1,5 +1,5 @@
 {
-  "include": ["**/*.ts", "**/*.tsx"],
+  "include": ["src", "registry/*.test.ts", "vite.config.ts", "vitest.config.ts"],
   "compilerOptions": {
     "target": "ES2022",
     "jsx": "preserve",

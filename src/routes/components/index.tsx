@@ -23,6 +23,7 @@ import {
   DocSection,
   DocTable,
   extractComponentMeta,
+  formatRegistryAdd,
   getFrameworkMeta,
   loadComponentSources,
   loadRegistryItem,
@@ -40,6 +41,7 @@ import {
   componentCatalog,
   type ComponentEntry,
 } from './registry'
+import { SetupSection } from './setup-section'
 
 const componentSections: SidebarSection[] = [
   { title: 'Introduction', items: [{ label: 'Overview', href: '/components' }] },
@@ -85,12 +87,7 @@ export function ComponentsIndex() {
       }
       pageKey="components-overview"
     >
-      <DocSection
-        title="Installation"
-        description="Install @ui-sdk/solid and @ui-sdk/core to power keyboard navigation, focus management, top-layer overlays, and ARIA wiring."
-      >
-        <DocInstallTerminal packages={['@ui-sdk/solid', '@ui-sdk/core']} />
-      </DocSection>
+      <SetupSection />
 
       <DocSection
         title="Catalog"
@@ -316,8 +313,18 @@ export function ComponentDetailPage(props: { entry: ComponentEntry }) {
                   onChange={setFramework}
                 />
               }
-              exec={`shadcn@latest add https://kitsaas.com/r/${framework()}/${props.entry.slug}.json`}
+              exec={formatRegistryAdd(framework(), props.entry.slug)}
             />
+            <p class="mt-2 text-[12px] text-faint">
+              First component?{' '}
+              <a
+                href="/components#setup"
+                class="text-foreground underline underline-offset-2"
+              >
+                Set up your project
+              </a>{' '}
+              first.
+            </p>
           </TabsPanel>
 
           <TabsPanel value="package" class="pt-3">

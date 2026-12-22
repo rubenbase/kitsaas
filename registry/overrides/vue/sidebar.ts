@@ -157,7 +157,7 @@ export const SidebarInput = defineComponent({
 export const SidebarSeparator = defineComponent({
   name: 'SidebarSeparator',
   setup(_, { attrs }) {
-    return () => h(Separator, { 'data-slot': 'sidebar-separator', decorative: true, ...attrs })
+    return () => h(Separator, { decorative: true, ...attrs, 'data-sidebar-separator': '' })
   },
 })
 

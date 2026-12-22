@@ -69,21 +69,6 @@ export function getFrameworkMeta(id: TargetFramework) {
   )
 }
 
-export function formatComponentsJson(
-  framework: TargetFramework,
-  origin = 'https://kitsaas.com',
-): string {
-  return JSON.stringify(
-    {
-      registries: {
-        '@kitsaas': `${origin}/r/${framework}/{name}.json`,
-      },
-    },
-    null,
-    2,
-  )
-}
-
 function readStoredPackageManager(): PackageManager {
   if (typeof window === 'undefined') return 'pnpm'
   try {
@@ -154,4 +139,11 @@ export function formatExecCommand(pm: PackageManager, args: string): string {
     case 'bun':
       return `bunx ${args}`
   }
+}
+
+export function formatRegistryAdd(
+  framework: TargetFramework,
+  slug: string,
+): string {
+  return `shadcn@latest add https://kitsaas.com/r/${framework}/${slug}.json`
 }

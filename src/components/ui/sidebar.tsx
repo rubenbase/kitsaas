@@ -1,4 +1,4 @@
-import type { JSX } from '@solidjs/web'
+import type { ComponentProps, JSX } from '@solidjs/web'
 import type { StateOf } from '@ui-sdk/core'
 import {
   usePart,
@@ -14,6 +14,7 @@ import {
   omit,
   onCleanup,
   Show,
+  untrack,
   useContext,
 } from 'solid-js'
 
@@ -351,7 +352,7 @@ export function SidebarFooter(props: SidebarFooterProps) {
 export type SidebarSeparatorProps = SeparatorProps
 
 export function SidebarSeparator(props: SidebarSeparatorProps) {
-  return <Separator data-slot="sidebar-separator" decorative {...props} />
+  return <Separator decorative {...props} data-sidebar-separator="" />
 }
 
 export type SidebarContentProps = JSX.HTMLAttributes<HTMLDivElement>
@@ -375,7 +376,7 @@ export function SidebarGroupLabel(props: SidebarGroupLabelProps) {
   const rest = omit(props, 'render')
 
   if (props.render) {
-    return props.render({ 'data-slot': 'sidebar-group-label', ...rest })
+    return props.render(merge({ 'data-slot': 'sidebar-group-label' }, rest))
   }
 
   return <div data-slot="sidebar-group-label" {...rest} />
@@ -391,7 +392,7 @@ export function SidebarGroupAction(props: SidebarGroupActionProps) {
   const rest = omit(props, 'render', 'type')
 
   if (props.render) {
-    return props.render({ 'data-slot': 'sidebar-group-action', ...rest })
+    return props.render(merge({ 'data-slot': 'sidebar-group-action' }, rest))
   }
 
   return (
@@ -419,6 +420,52 @@ export type SidebarMenuItemProps = JSX.LiHTMLAttributes<HTMLLIElement>
 
 export function SidebarMenuItem(props: SidebarMenuItemProps) {
   return <li data-slot="sidebar-menu-item" {...props} />
+}
+
+type MenuControlProps = {
+  href?: string
+  target?: string
+  rel?: string
+  render?: (props: Record<string, unknown>) => JSX.Element
+  type?: 'button' | 'submit' | 'reset'
+  children?: JSX.Element
+}
+
+function renderMenuControl(
+  props: MenuControlProps,
+  attrs: Record<string, unknown>,
+): JSX.Element {
+  return untrack(() => {
+    if (props.render) {
+      return props.render(
+        merge(attrs, {
+          get children() {
+            return props.children
+          },
+        }),
+      )
+    }
+    if (props.href) {
+      return (
+        <a
+          {...(attrs as JSX.AnchorHTMLAttributes<HTMLAnchorElement>)}
+          href={props.href}
+          target={props.target}
+          rel={props.rel}
+        >
+          {props.children}
+        </a>
+      )
+    }
+    return (
+      <button
+        type={props.type ?? 'button'}
+        {...(attrs as JSX.ButtonHTMLAttributes<HTMLButtonElement>)}
+      >
+        {props.children}
+      </button>
+    )
+  })
 }
 
 export type SidebarMenuButtonVariant = 'default' | 'outline'
@@ -461,41 +508,21 @@ export function SidebarMenuButton(props: SidebarMenuButtonProps) {
     'children',
   )
 
-  const sharedProps = (extra?: Record<string, unknown>) => ({
-    ...rest,
-    ...extra,
+  const look = {
     'data-slot': 'sidebar-menu-button',
-    'data-variant': props.variant ?? 'default',
-    'data-size': props.size ?? 'default',
-    'data-sidebar-active': props.isActive ? '' : undefined,
-  })
-
-  const renderControl = (extra?: Record<string, unknown>) => {
-    const merged = sharedProps(extra)
-    if (props.render) {
-      return props.render({ ...merged, children: props.children })
-    }
-    if (props.href) {
-      return (
-        <a
-          {...(merged as JSX.AnchorHTMLAttributes<HTMLAnchorElement>)}
-          href={props.href}
-          target={props.target}
-          rel={props.rel}
-        >
-          {props.children}
-        </a>
-      )
-    }
-    return (
-      <button
-        type={props.type ?? 'button'}
-        {...(merged as JSX.ButtonHTMLAttributes<HTMLButtonElement>)}
-      >
-        {props.children}
-      </button>
-    )
+    get 'data-variant'() {
+      return props.variant ?? 'default'
+    },
+    get 'data-size'() {
+      return props.size ?? 'default'
+    },
+    get 'data-sidebar-active'() {
+      return props.isActive ? '' : undefined
+    },
   }
+
+  const renderControl = (controlProps: Record<string, unknown>) =>
+    renderMenuControl(props, merge(controlProps, look))
 
   const showTooltip = () =>
     Boolean(props.tooltip) &&
@@ -505,9 +532,10 @@ export function SidebarMenuButton(props: SidebarMenuButtonProps) {
     sidebar!.collapsible() === 'icon'
 
   return (
-    <Show when={showTooltip()} fallback={renderControl()}>
+    <Show when={showTooltip()} fallback={renderControl(rest)}>
       <Tooltip>
         <TooltipTrigger
+          {...(rest as ComponentProps<typeof TooltipTrigger>)}
           render={(triggerProps) =>
             renderControl(triggerProps as unknown as Record<string, unknown>)
           }
@@ -531,11 +559,15 @@ export type SidebarMenuActionProps =
 export function SidebarMenuAction(props: SidebarMenuActionProps) {
   const rest = omit(props, 'showOnHover', 'render', 'type')
 
-  const attrs = {
-    'data-slot': 'sidebar-menu-action',
-    'data-show-on-hover': props.showOnHover ? '' : undefined,
-    ...rest,
-  }
+  const attrs = merge(
+    {
+      'data-slot': 'sidebar-menu-action',
+      get 'data-show-on-hover'() {
+        return props.showOnHover ? '' : undefined
+      },
+    },
+    rest,
+  )
 
   if (props.render) {
     return props.render(attrs)
@@ -626,37 +658,20 @@ export function SidebarMenuSubButton(props: SidebarMenuSubButtonProps) {
     'children',
   )
 
-  const shared = {
-    'data-slot': 'sidebar-menu-sub-button',
-    'data-size': props.size ?? 'md',
-    'data-sidebar-active': props.isActive ? '' : undefined,
-    ...rest,
-  }
-
-  if (props.render) {
-    return props.render({ ...shared, children: props.children })
-  }
-
-  if (props.href) {
-    return (
-      <a
-        {...(shared as JSX.AnchorHTMLAttributes<HTMLAnchorElement>)}
-        href={props.href}
-        target={props.target}
-        rel={props.rel}
-      >
-        {props.children}
-      </a>
-    )
-  }
-
-  return (
-    <button
-      type={props.type ?? 'button'}
-      {...(shared as JSX.ButtonHTMLAttributes<HTMLButtonElement>)}
-    >
-      {props.children}
-    </button>
+  return renderMenuControl(
+    props,
+    merge(
+      {
+        'data-slot': 'sidebar-menu-sub-button',
+        get 'data-size'() {
+          return props.size ?? 'md'
+        },
+        get 'data-sidebar-active'() {
+          return props.isActive ? '' : undefined
+        },
+      },
+      rest,
+    ),
   )
 }
 

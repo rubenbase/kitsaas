@@ -49,9 +49,9 @@ export { highlightCode, type CodeLanguage } from './highlight'
 export {
   PACKAGE_MANAGERS,
   TARGET_FRAMEWORKS,
-  formatComponentsJson,
   formatExecCommand,
   formatInstallCommand,
+  formatRegistryAdd,
   getFrameworkMeta,
   usePackageManager,
   useTargetFramework,
