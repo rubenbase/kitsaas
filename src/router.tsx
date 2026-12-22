@@ -22,12 +22,12 @@ import {
 } from '#/routes/components'
 import { showDevOnly } from '#/env'
 import { BlocksPage } from '#/routes/blocks'
+import { HomePage } from '#/routes/home'
 import { NotFoundPage } from '#/routes/not-found'
 import { PagesPage } from '#/routes/pages'
-import { UsagePage } from '#/routes/usage'
 
 const routes = defineRoutes([
-  { path: '/', component: UsagePage },
+  { path: '/', component: HomePage },
   {
     path: '/charts',
     component: ChartsLayout,

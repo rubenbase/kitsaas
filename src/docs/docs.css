@@ -308,6 +308,12 @@
     max-block-size: 360px;
   }
 
+  .doc-source-pending {
+    display: grid;
+    place-items: center;
+    block-size: 437px;
+  }
+
   .doc-code-line {
     display: inline;
   }

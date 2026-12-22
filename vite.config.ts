@@ -2,6 +2,8 @@ import { defineConfig } from "vite";
 import solid from "@solidjs/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 
+import { componentDocs } from "./scripts/component-docs-plugin";
+
 /**
  * Production builds hide development-only sections (Pages, Blocks).
  *
@@ -15,7 +17,7 @@ const isProduction = process.env.WORKERS_CI_BRANCH === "main";
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   optimizeDeps: { exclude: ["@ui-sdk/core"] },
-  plugins: [tailwindcss(), solid()],
+  plugins: [componentDocs(), tailwindcss(), solid()],
   define: {
     "import.meta.env.KITSAAS_PRODUCTION": JSON.stringify(isProduction),
   },

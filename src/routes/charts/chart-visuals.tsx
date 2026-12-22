@@ -131,7 +131,7 @@ const pieModels = modelSeries.map((m, i) => ({
 /* AREA CHARTS                                                                */
 /* -------------------------------------------------------------------------- */
 
-function AreaInteractiveChart() {
+export function AreaInteractiveChart() {
   const [range, setRange] = createSignal<'30d' | '14d' | '7d'>('30d')
 
   const slice = createMemo(() => {

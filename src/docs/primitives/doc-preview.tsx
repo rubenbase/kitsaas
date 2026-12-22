@@ -48,7 +48,7 @@ export function DocPreview(props: DocPreviewProps) {
 
   const resolvedFiles = createMemo<DocCodeFile[]>(() => {
     if (props.files && props.files.length > 0) return props.files
-    if (props.code) {
+    if (typeof props.code === 'string') {
       return [
         {
           name: props.filename ?? 'example.tsx',

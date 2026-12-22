@@ -1,5 +1,6 @@
 import type { RouteSectionProps } from '@solidjs/router'
 import { useLocation } from '@solidjs/router'
+import { componentDocs } from 'virtual:component-docs'
 import {
   For,
   Show,
@@ -18,18 +19,17 @@ import {
   DocCallout,
   DocCodeBlock,
   DocCodeTabs,
+  DocFrame,
   DocFrameworkSelect,
   DocInstallTerminal,
   DocSection,
   DocTable,
-  extractComponentMeta,
   formatRegistryAdd,
   getFrameworkMeta,
-  loadComponentSources,
+  loadDemoSource,
   loadRegistryItem,
   useTargetFramework,
   type CodeLanguage,
-  type ComponentSources,
   type DocCodeFile,
   type RegistryItemJson,
 } from '#/docs'
@@ -135,10 +135,11 @@ export function ComponentsIndex() {
 
 export function ComponentDetailPage(props: { entry: ComponentEntry }) {
   const [framework, setFramework] = useTargetFramework()
-  const [sources, setSources] = createSignal<ComponentSources | null>(null)
+  const [demoSource, setDemoSource] = createSignal<string | null>(null)
   const [registryItem, setRegistryItem] = createSignal<RegistryItemJson | null>(
     null,
   )
+  const [sourceFailed, setSourceFailed] = createSignal(false)
 
   const fwMeta = createMemo(() => getFrameworkMeta(framework()))
 
@@ -146,8 +147,8 @@ export function ComponentDetailPage(props: { entry: ComponentEntry }) {
     () => props.entry.slug,
     (slug) => {
       let cancelled = false
-      void loadComponentSources(slug).then((loaded) => {
-        if (!cancelled) setSources(loaded)
+      void loadDemoSource(slug).then((source) => {
+        if (!cancelled) setDemoSource(source)
       })
       return () => {
         cancelled = true
@@ -160,7 +161,9 @@ export function ComponentDetailPage(props: { entry: ComponentEntry }) {
     ({ fw, slug }) => {
       let cancelled = false
       void loadRegistryItem(fw, slug).then((item) => {
-        if (!cancelled) setRegistryItem(item)
+        if (cancelled) return
+        setSourceFailed(item === null)
+        if (item) setRegistryItem(item)
       })
       return () => {
         cancelled = true
@@ -183,17 +186,9 @@ export function ComponentDetailPage(props: { entry: ComponentEntry }) {
   }
 
   const meta = createMemo(() => {
-    const loaded = sources()
-    if (!loaded || loaded.slug !== props.entry.slug) return null
-    const extracted = extractComponentMeta(
-      loaded.uiTsx,
-      loaded.uiCss,
-      props.entry.slug,
-      loaded.demoTsx,
-    )
-    return props.entry.anatomy
-      ? { ...extracted, anatomy: props.entry.anatomy }
-      : extracted
+    const docs = componentDocs[props.entry.slug]
+    if (!docs) return null
+    return props.entry.anatomy ? { ...docs, anatomy: props.entry.anatomy } : docs
   })
 
   const langForFile = (fileName: string): CodeLanguage => {
@@ -202,38 +197,16 @@ export function ComponentDetailPage(props: { entry: ComponentEntry }) {
     return 'tsx'
   }
 
-  const sourceFiles = createMemo<DocCodeFile[]>(() => {
-    const item = registryItem()
-    if (item && item.name === props.entry.slug && item.files.length > 0) {
-      return item.files.map((file) => {
-        const displayName = (file.target ?? file.path).split('/').pop() ?? file.path
-        return {
-          name: displayName,
-          lang: langForFile(displayName),
-          code: file.content,
-        }
-      })
-    }
-
-    const loaded = sources()
-    if (!loaded || loaded.slug !== props.entry.slug) return []
-    const files: DocCodeFile[] = []
-    if (loaded.uiTsx) {
-      files.push({
-        name: `${props.entry.slug}.tsx`,
-        lang: 'tsx',
-        code: loaded.uiTsx,
-      })
-    }
-    if (loaded.uiCss) {
-      files.push({
-        name: `${props.entry.slug}.css`,
-        lang: 'css',
-        code: loaded.uiCss,
-      })
-    }
-    return files
-  })
+  const sourceFiles = createMemo<DocCodeFile[]>(() =>
+    (registryItem()?.files ?? []).map((file) => {
+      const displayName = (file.target ?? file.path).split('/').pop() ?? file.path
+      return {
+        name: displayName,
+        lang: langForFile(displayName),
+        code: file.content,
+      }
+    }),
+  )
 
   const customPropsRows = createMemo(() => {
     const m = meta()
@@ -365,12 +338,8 @@ export function ComponentDetailPage(props: { entry: ComponentEntry }) {
         <ComponentDocContext
           value={{
             slug: () => props.entry.slug,
-            demoSource: () => {
-              const loaded = sources()
-              return loaded && loaded.slug === props.entry.slug
-                ? loaded.demoTsx
-                : null
-            },
+            demoSource,
+            hasSnippet: (label) => meta()?.snippetLabels.includes(label) ?? false,
           }}
         >
           <div class="doc-examples-stack">
@@ -379,11 +348,22 @@ export function ComponentDetailPage(props: { entry: ComponentEntry }) {
         </ComponentDocContext>
       </DocSection>
 
-      <Show when={sourceFiles().length > 0}>
-        <DocSection title="Source">
+      <DocSection title="Source">
+        <Show
+          when={sourceFiles().length > 0 && !sourceFailed()}
+          fallback={
+            <DocFrame class="doc-source-pending">
+              <Show when={sourceFailed()}>
+                <p class="text-[12px] text-muted">
+                  The source did not load. Reload the page to try again.
+                </p>
+              </Show>
+            </DocFrame>
+          }
+        >
           <DocCodeTabs files={sourceFiles()} collapsible />
-        </DocSection>
-      </Show>
+        </Show>
+      </DocSection>
 
       <Show when={customPropsRows().length > 0}>
         <DocSection title="Props">
