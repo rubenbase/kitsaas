@@ -41,10 +41,6 @@ Status values: TODO | IN PROGRESS | DONE | BLOCKED (one-line reason) | REJECTED 
 - Every page is titled "kitsaas", and unknown URLs return 200 with HTML.
 - `ChartSparkbar` distorts values below 1, draws zero like a small value, and
   makes every bar a tab stop (`src/components/ui/chart.tsx:310`).
-- `SidebarMenuAction` inside a `MenuTrigger` loses its styles, because the
-  trigger replaces its `data-slot`. In the sidebar demo, project rows are 50px
-  tall instead of 28px and their badges sit below the name
-  (`src/components/ui/sidebar.css:628`).
 - Sidebar: the mobile drawer ignores most props, the `mod+b` listener is
   hand-written rather than ui-sdk's `useShortcut`, and `storageKey` may mismatch
   server-rendered HTML (not reproduced).

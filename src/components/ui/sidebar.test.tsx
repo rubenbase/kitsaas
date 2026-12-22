@@ -2,8 +2,10 @@ import { render } from '@solidjs/web'
 import { createSignal, flush } from 'solid-js'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { Menu, MenuTrigger } from './menu'
 import {
   Sidebar,
+  SidebarGroupAction,
   SidebarMenuAction,
   SidebarMenuButton,
   SidebarMenuSubButton,
@@ -97,6 +99,18 @@ it('SidebarMenuAction follows aria-expanded and showOnHover', () => {
   flush()
   expect(find('sidebar-menu-action').getAttribute('aria-expanded')).toBe('true')
   expect(find('sidebar-menu-action').hasAttribute('data-show-on-hover')).toBe(true)
+})
+
+it.each([
+  ['sidebar-menu-action', SidebarMenuAction],
+  ['sidebar-group-action', SidebarGroupAction],
+])('%s keeps its styles inside a menu trigger', (slot, Action) => {
+  const find = mount(() => (
+    <Menu>
+      <MenuTrigger render={(triggerProps) => <Action {...triggerProps} />} />
+    </Menu>
+  ))
+  expect(find(slot).getAttribute('aria-haspopup')).toBe('menu')
 })
 
 it('SidebarSeparator carries the attribute its styles select', () => {

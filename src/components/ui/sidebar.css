@@ -713,6 +713,34 @@
     user-select: none;
   }
 
+  [data-slot="sidebar-menu-item"]:has([data-slot="sidebar-menu-action"])
+    [data-slot="sidebar-menu-badge"] {
+    inset-inline-end: 28px;
+  }
+
+  [data-slot="sidebar-menu-item"]:has([data-slot="sidebar-menu-action"]):has(
+      [data-slot="sidebar-menu-badge"]
+    )
+    [data-slot="sidebar-menu-button"] {
+    padding-inline-end: 50px;
+  }
+
+  @media (hover: hover) {
+    [data-slot="sidebar-menu-item"]:has([data-slot="sidebar-menu-action"][data-show-on-hover])
+      [data-slot="sidebar-menu-badge"] {
+      inset-inline-end: 6px;
+    }
+
+    [data-slot="sidebar-menu-item"]:has([data-slot="sidebar-menu-action"][data-show-on-hover]):is(
+        :hover,
+        :focus-within,
+        :has([data-slot="sidebar-menu-action"][aria-expanded="true"])
+      )
+      [data-slot="sidebar-menu-badge"] {
+      opacity: 0;
+    }
+  }
+
   [data-slot="sidebar-menu-item"]:has([data-slot="sidebar-menu-button"]:is([data-sidebar-active], [aria-current="page"]))
     [data-slot="sidebar-menu-badge"] {
     color: var(--v2-text-text-base);
