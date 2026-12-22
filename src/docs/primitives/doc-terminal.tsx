@@ -31,7 +31,7 @@ import '../docs.css'
 export type DocInstallTerminalProps = {
   /** Packages for `add` / `install` (e.g. `['@ui-sdk/solid', '@ui-sdk/core']`). */
   packages?: string | string[]
-  /** Optional `dlx` / `npx` CLI command arguments (e.g. `'kitsaas add select'`). */
+  /** Optional `dlx` / `npx` CLI command arguments (e.g. `'shadcn@latest add <url>'`). */
   exec?: string
   /** Optional explicit raw command (overrides package manager formatting). */
   command?: string

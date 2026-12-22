@@ -52,6 +52,7 @@ export {
   formatComponentsJson,
   formatExecCommand,
   formatInstallCommand,
+  formatRegistryAdd,
   getFrameworkMeta,
   usePackageManager,
   useTargetFramework,

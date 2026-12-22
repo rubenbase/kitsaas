@@ -23,6 +23,7 @@ import {
   DocSection,
   DocTable,
   extractComponentMeta,
+  formatRegistryAdd,
   getFrameworkMeta,
   loadComponentSources,
   loadRegistryItem,
@@ -316,7 +317,7 @@ export function ComponentDetailPage(props: { entry: ComponentEntry }) {
                   onChange={setFramework}
                 />
               }
-              exec={`shadcn@latest add https://kitsaas.com/r/${framework()}/${props.entry.slug}.json`}
+              exec={formatRegistryAdd(framework(), props.entry.slug)}
             />
           </TabsPanel>
 
