@@ -12,6 +12,7 @@ import { Show } from 'solid-js'
 
 import { CloseIcon, CodeIcon } from '#/components/icons'
 
+import { formatRegistryAdd, useTargetFramework } from '../preferences'
 import { DocCodeBlock } from './doc-code-block'
 import { DocCopyButton } from './doc-copy-button'
 import { DocFrame } from './doc-frame'
@@ -44,6 +45,8 @@ export type DocChartCardProps = {
  *   showing the live preview, install terminal, and highlighted source code
  */
 export function DocChartCard(props: DocChartCardProps) {
+  const [framework] = useTargetFramework()
+
   return (
     <DocFrame
       class={[
@@ -109,9 +112,9 @@ export function DocChartCard(props: DocChartCardProps) {
 
                 <div class="mb-5">
                   <p class="mb-2 text-[11.5px] uppercase tracking-[0.06em] text-faint">
-                    CLI
+                    Install the Chart wrapper
                   </p>
-                  <DocInstallTerminal exec={`kitsaas add ${props.id}`} />
+                  <DocInstallTerminal exec={formatRegistryAdd(framework(), 'chart')} />
                 </div>
 
                 <div>

@@ -155,3 +155,10 @@ export function formatExecCommand(pm: PackageManager, args: string): string {
       return `bunx ${args}`
   }
 }
+
+export function formatRegistryAdd(
+  framework: TargetFramework,
+  slug: string,
+): string {
+  return `shadcn@latest add https://kitsaas.com/r/${framework}/${slug}.json`
+}
