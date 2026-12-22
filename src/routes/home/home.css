@@ -1,20 +1,29 @@
 @layer components {
-  .home-hero {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
+  .home-grid {
+    display: grid;
+    gap: 1px;
     min-block-size: 100%;
-    padding: 40px 32px 48px;
+    background-color: var(--v2-border-border-muted);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .home-intro,
+  .home-cell {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    background-color: var(--v2-background-bg-base);
   }
 
   .home-intro {
-    display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: flex-start;
-    max-inline-size: 440px;
+    padding: 48px 24px;
   }
 
   .home-title {
+    max-inline-size: 440px;
     font-size: clamp(34px, 9vw, 46px);
     font-weight: 560;
     line-height: 1.06;
@@ -24,6 +33,7 @@
   }
 
   .home-lede {
+    max-inline-size: 440px;
     margin-block-start: 18px;
     font-size: 15px;
     line-height: 24px;
@@ -38,122 +48,92 @@
     margin-block-start: 26px;
   }
 
-  .home-stage {
-    display: grid;
-    gap: 14px;
-    align-items: start;
-    margin-block-start: 44px;
-  }
-
-  .home-panel {
+  .home-cell {
     position: relative;
-    min-inline-size: 0;
-    border: 1px solid var(--v2-border-border-base);
-    border-radius: 12px;
-    background-color: var(--v2-background-bg-base);
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.12),
-      0 18px 40px -12px rgb(0 0 0 / 0.28);
-    font-size: 13px;
-    line-height: 20px;
+    gap: 14px;
+    padding: 20px;
   }
 
-  .home-panel[data-layout="bare"] {
-    justify-self: center;
-    border: 0;
-  }
-
-  .home-panel-title {
-    padding: 10px 16px;
-    border-block-end: 1px solid var(--v2-border-border-muted);
+  .home-cell-title {
     font-weight: 530;
     color: var(--v2-text-text-base);
   }
 
-  .home-panel-body {
-    padding: 16px;
+  .home-cell[data-area="traffic"] {
+    padding: 0;
   }
 
-  @media (min-width: 640px) and (max-width: 1199px) {
-    .home-stage {
-      grid-template-columns: 1fr 1fr;
+  .home-cell[data-area="traffic"] .home-cell-title {
+    position: absolute;
+    inset-block-start: 16px;
+    inset-inline-start: 20px;
+  }
+
+  .home-cell [data-slot="calendar"] {
+    align-self: center;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  @media (min-width: 640px) {
+    .home-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .home-panel[data-panel="traffic"] {
+    .home-intro,
+    .home-cell[data-area="traffic"] {
       grid-column: 1 / -1;
     }
   }
 
   @media (min-width: 1200px) {
-    .home-hero {
-      display: grid;
-      align-items: center;
-      padding: 24px 0;
-    }
-
-    .home-canvas {
-      position: relative;
-      inline-size: 100%;
-      max-inline-size: 1440px;
-      block-size: 760px;
-      margin-inline: auto;
-      padding: 64px 56px;
+    .home-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-areas:
+        "intro intro traffic traffic"
+        "team plan calendar alerts"
+        "verify plan calendar spend"
+        "invite storage invoices rating";
     }
 
     .home-intro {
-      max-inline-size: min(440px, 38%);
+      grid-area: intro;
+      padding: 40px 56px;
     }
 
-    .home-stage {
-      position: absolute;
-      inset: 0;
-      display: block;
-      margin: 0;
-      pointer-events: none;
-    }
 
-    .home-panel {
-      position: absolute;
-      pointer-events: auto;
+    .home-cell[data-area="traffic"] {
+      grid-area: traffic;
     }
-
-    .home-panel[data-panel="traffic"] {
-      inset-block-start: 16px;
-      inset-inline: 45% 40px;
+    .home-cell[data-area="team"] {
+      grid-area: team;
     }
-
-    .home-panel[data-panel="team"] {
-      inset-block-start: 500px;
-      inset-inline-start: 56px;
-      inline-size: 340px;
+    .home-cell[data-area="plan"] {
+      grid-area: plan;
     }
-
-    .home-panel[data-panel="plan"] {
-      inset-block-start: 434px;
-      inset-inline-start: 26.5%;
-      inline-size: 262px;
+    .home-cell[data-area="calendar"] {
+      grid-area: calendar;
     }
-
-    .home-panel[data-panel="calendar"] {
-      inset-block-start: 392px;
-      inset-inline-start: 44%;
+    .home-cell[data-area="alerts"] {
+      grid-area: alerts;
     }
-
-    .home-panel[data-panel="alerts"] {
-      inset-block-start: 372px;
-      inset-inline-start: 61.5%;
-      inline-size: 290px;
+    .home-cell[data-area="verify"] {
+      grid-area: verify;
     }
-
-    .home-panel[data-panel="verify"] {
-      inset-block-start: 584px;
-      inset-inline-end: 40px;
+    .home-cell[data-area="spend"] {
+      grid-area: spend;
     }
-  }
-
-  @media (min-width: 1200px) and (max-width: 1359px) {
-    .home-panel[data-panel="verify"] {
-      display: none;
+    .home-cell[data-area="invite"] {
+      grid-area: invite;
+    }
+    .home-cell[data-area="storage"] {
+      grid-area: storage;
+    }
+    .home-cell[data-area="invoices"] {
+      grid-area: invoices;
+    }
+    .home-cell[data-area="rating"] {
+      grid-area: rating;
     }
   }
 }
