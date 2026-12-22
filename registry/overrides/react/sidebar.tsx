@@ -299,7 +299,7 @@ export function SidebarFooter(props: SidebarFooterProps) {
 export type SidebarSeparatorProps = SeparatorProps
 
 export function SidebarSeparator(props: SidebarSeparatorProps) {
-  return <Separator data-slot="sidebar-separator" decorative {...props} />
+  return <Separator decorative {...props} data-sidebar-separator="" />
 }
 
 export type SidebarContentProps = HTMLAttributes<HTMLDivElement>
