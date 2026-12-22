@@ -1,5 +1,5 @@
 {
-  "include": ["src", "registry/*.test.ts", "vite.config.ts", "vitest.config.ts"],
+  "include": ["src", "registry/*.test.ts", "vite.config.ts", "vitest.config.ts", "cloudflare.config.ts"],
   "compilerOptions": {
     "target": "ES2022",
     "jsx": "preserve",
