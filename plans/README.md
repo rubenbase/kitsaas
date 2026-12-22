@@ -12,7 +12,7 @@ without them starts from beta.10.
 
 | Plan | Title | Priority | Effort | Depends on | Status |
 |---|---|---|---|---|---|
-| [001](001-remove-nonexistent-cli-command.md) | Chart cards show an install command that works | P1 | S | none | TODO |
+| [001](001-remove-nonexistent-cli-command.md) | Chart cards show an install command that works | P1 | S | none | DONE |
 | [002](002-verification-baseline.md) | One command and CI tell you when Kitsaas is broken | P1 | M | none | DONE |
 | [003](003-fix-react-registry.md) | Every published React component typechecks and renders | P1 | M | 002 | DONE |
 | [004](004-fix-sidebar-items.md) | Sidebar items keep their clicks, focus and highlight | P1 | S | 002, 003 | DONE |
