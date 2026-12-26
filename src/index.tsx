@@ -11,8 +11,13 @@ const root = document.getElementById('root')
 
 if (!root) throw new Error('Root element #root not found')
 
-// A page left open across a deploy asks for chunks that no longer exist.
-window.addEventListener('vite:preloadError', () => window.location.reload())
+const JUST_OPENED_MS = 10_000
+
+const reloadPageLeftOpenAcrossDeploy = () => {
+  if (performance.now() > JUST_OPENED_MS) window.location.reload()
+}
+
+window.addEventListener('vite:preloadError', reloadPageLeftOpenAcrossDeploy)
 
 render(
   () => (
