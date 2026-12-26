@@ -1,68 +1,38 @@
-import { createRouter, defineRoutes } from '@solidjs/router'
+import { createRouter, defineRoutes, intentPreload } from '@solidjs/router'
+import { lazy } from 'solid-js'
 
-import { ChartsIndex, ChartsLayout } from '#/routes/charts'
-import {
-  AreaChartsPage,
-  BarChartsPage,
-  FunnelChartsPage,
-  GaugeChartsPage,
-  HeatmapChartsPage,
-  LineChartsPage,
-  PieChartsPage,
-  RadarChartsPage,
-  RadialChartsPage,
-  SankeyChartsPage,
-  ScatterChartsPage,
-} from '#/routes/charts/chart-page'
-import {
-  componentChildRoutes,
-  ComponentNotFound,
-  ComponentsIndex,
-  ComponentsLayout,
-} from '#/routes/components'
 import { showDevOnly } from '#/env'
-import { BlocksPage } from '#/routes/blocks'
 import { HomePage } from '#/routes/home'
 import { NotFoundPage } from '#/routes/not-found'
-import { PagesPage } from '#/routes/pages'
 
 const routes = defineRoutes([
   { path: '/', component: HomePage },
   {
     path: '/charts',
-    component: ChartsLayout,
-    children: [
-      { path: '/', component: ChartsIndex },
-      { path: '/area', component: AreaChartsPage },
-      { path: '/bar', component: BarChartsPage },
-      { path: '/line', component: LineChartsPage },
-      { path: '/pie', component: PieChartsPage },
-      { path: '/radar', component: RadarChartsPage },
-      { path: '/radial', component: RadialChartsPage },
-      { path: '/scatter', component: ScatterChartsPage },
-      { path: '/heatmap', component: HeatmapChartsPage },
-      { path: '/funnel', component: FunnelChartsPage },
-      { path: '/sankey', component: SankeyChartsPage },
-      { path: '/gauge', component: GaugeChartsPage },
-    ],
+    component: lazy(async () => ({ default: (await import('#/routes/charts')).ChartsLayout })),
+    children: () => import('#/routes/charts'),
   },
   {
     path: '/components',
-    component: ComponentsLayout,
-    children: [
-      { path: '/', component: ComponentsIndex },
-      ...componentChildRoutes,
-      { path: '*404', component: ComponentNotFound },
-    ],
+    component: lazy(async () => ({
+      default: (await import('#/routes/components')).ComponentsLayout,
+    })),
+    children: () => import('#/routes/components'),
   },
   // Development-only sections; production builds leave them out (see env.ts).
   ...(showDevOnly
     ? [
-        { path: '/pages', component: PagesPage },
-        { path: '/blocks', component: BlocksPage },
+        {
+          path: '/pages',
+          component: lazy(async () => ({ default: (await import('#/routes/pages')).PagesPage })),
+        },
+        {
+          path: '/blocks',
+          component: lazy(async () => ({ default: (await import('#/routes/blocks')).BlocksPage })),
+        },
       ]
     : []),
   { path: '*404', component: NotFoundPage },
 ])
 
-export const Router = createRouter({ routes })
+export const Router = createRouter({ routes, preloadLinks: intentPreload() })

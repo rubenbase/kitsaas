@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>kitsaas</title>
+    <!-- Stylesheets load in any order, so the layer order is fixed before all of them. -->
+    <style>
+      @layer ui-sdk, properties, theme, base, components, utilities;
+    </style>
     <link
       rel="preload"
       href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
