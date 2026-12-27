@@ -1,4 +1,4 @@
-import { defineComponent, h, type PropType } from 'vue'
+import { defineComponent, h, toDisplayString, type PropType } from 'vue'
 
 import './card.css'
 
@@ -45,7 +45,10 @@ export const CardFact = defineComponent({
   props: { label: { type: String, default: '' } },
   setup(props, { slots, attrs }) {
     return () =>
-      h('div', attrs, [h('dt', slots.label?.() ?? props.label), h('dd', slots.default?.())])
+      h('div', attrs, [
+        h('dt', null, slots.label?.() ?? toDisplayString(props.label)),
+        h('dd', null, slots.default?.()),
+      ])
   },
   inheritAttrs: false,
 })
