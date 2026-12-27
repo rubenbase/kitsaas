@@ -5,7 +5,8 @@ import "./typography.css";
  * with shadcn's Typography names. There is no behaviour, so there is no
  * component to register: mark plain elements with `data-slot`;
  * `typography.css` does the rest. The parts set a font; the container adds
- * the console's flow spacing and styles raw markdown HTML inside it.
+ * the console's flow spacing and styles rendered markdown inside it. Clean HTML
+ * that others can write with a sanitizer first; the container shows it as is.
  *
  *   <div {...typographyAttrs({ size: "compact" })}>
  *     <h1 data-slot="typography-h1">Release notes</h1>

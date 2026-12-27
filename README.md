@@ -289,8 +289,11 @@ markdown, in `Typography` for the console's spacing between blocks:
   <TypographyLead>Workspaces can now pool credit.</TypographyLead>
   <TypographyP>Set a limit with <TypographyInlineCode>limit</TypographyInlineCode>.</TypographyP>
 </Typography>
-<Typography size="compact" innerHTML={renderedMarkdown} />
+<Typography size="compact" innerHTML={sanitizedMarkdownHtml} />
 ```
+
+`Typography` shows the HTML it is given as is. Clean rendered markdown with a
+sanitizer such as DOMPurify first when anyone else can write it.
 
 `AspectRatio` keeps its content at `ratio` (width over height) with native CSS
 `aspect-ratio`; a direct image or video child fills and covers the box:

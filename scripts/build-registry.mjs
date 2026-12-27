@@ -707,6 +707,7 @@ function build() {
     ],
   }
 
+  if (!CHECK_ONLY) fs.rmSync(OUTPUT_DIR, { recursive: true, force: true })
   writeJson(path.join(OUTPUT_DIR, 'theme.json'), themeItem)
 
   const summary = {}

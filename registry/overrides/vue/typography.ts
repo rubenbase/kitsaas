@@ -7,7 +7,8 @@ import './typography.css'
  * with shadcn's Typography names. The parts set a font; wrap them (or
  * rendered markdown, via `v-html`) in Typography for the console's flow
  * spacing. There is no behaviour, so the parts are plain markup styled by
- * `typography.css`.
+ * `typography.css`. Clean HTML that others can write with a sanitizer
+ * first; Typography shows it as is.
  */
 
 function part(name: string, tag: string, slot: string) {

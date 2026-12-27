@@ -26,7 +26,7 @@ export function AspectRatio(props: AspectRatioProps) {
   const rest = omit(props, "ratio", "style");
 
   const style = (): JSX.CSSProperties | string => {
-    const ratio = String(props.ratio ?? 1);
+    const ratio = String(Number(props.ratio ?? 1));
     const own = props.style;
 
     return typeof own === "string"
