@@ -14,7 +14,7 @@ import "./aspect-ratio.css";
 export function aspectRatioAttrs(options: { ratio?: number } = {}) {
   return {
     "data-slot": "aspect-ratio",
-    style: `--aspect-ratio: ${options.ratio ?? 1}`,
+    style: `--aspect-ratio: ${Number(options.ratio ?? 1)}`,
   } as const;
 }
 

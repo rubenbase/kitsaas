@@ -16,7 +16,7 @@
       "path": "registry/overrides/svelte/aspect-ratio.ts",
       "type": "registry:ui",
       "target": "components/ui/aspect-ratio.ts",
-      "content": "import \"./aspect-ratio.css\";\n\n/**\n * AspectRatio, shadcn's AspectRatio on CSS `aspect-ratio` instead of Radix's\n * padding hack. There is no behaviour, so there is no component to register:\n * spread `aspectRatioAttrs()` on a plain element; `aspect-ratio.css` does the\n * rest. `ratio` is width over height, like `16 / 9` (default 1).\n *\n *   <div {...aspectRatioAttrs({ ratio: 16 / 9 })}>\n *     <img src=\"/cover.png\" alt=\"Dashboard cover\" />\n *   </div>\n */\n\nexport function aspectRatioAttrs(options: { ratio?: number } = {}) {\n  return {\n    \"data-slot\": \"aspect-ratio\",\n    style: `--aspect-ratio: ${options.ratio ?? 1}`,\n  } as const;\n}\n"
+      "content": "import \"./aspect-ratio.css\";\n\n/**\n * AspectRatio, shadcn's AspectRatio on CSS `aspect-ratio` instead of Radix's\n * padding hack. There is no behaviour, so there is no component to register:\n * spread `aspectRatioAttrs()` on a plain element; `aspect-ratio.css` does the\n * rest. `ratio` is width over height, like `16 / 9` (default 1).\n *\n *   <div {...aspectRatioAttrs({ ratio: 16 / 9 })}>\n *     <img src=\"/cover.png\" alt=\"Dashboard cover\" />\n *   </div>\n */\n\nexport function aspectRatioAttrs(options: { ratio?: number } = {}) {\n  return {\n    \"data-slot\": \"aspect-ratio\",\n    style: `--aspect-ratio: ${Number(options.ratio ?? 1)}`,\n  } as const;\n}\n"
     },
     {
       "path": "src/components/ui/aspect-ratio.css",

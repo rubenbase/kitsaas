@@ -19,7 +19,9 @@ import "./typography.css";
  *     <TypographyP>Workspaces now share a <TypographyInlineCode>budget</TypographyInlineCode>.</TypographyP>
  *   </Typography>
  *
- *   <Typography innerHTML={renderedMarkdown} />
+ *   <Typography innerHTML={sanitizedMarkdownHtml} />
+ *
+ * Clean HTML that others can write with a sanitizer first; Typography shows it as is.
  *
  * The parts set a font only; Typography adds the flow spacing between them,
  * and `size="compact"` is the console's smaller variant (13px body).

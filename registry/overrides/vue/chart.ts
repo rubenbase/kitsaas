@@ -1,4 +1,4 @@
-import { computed, defineComponent, h, type PropType } from 'vue'
+import { computed, defineComponent, h, toDisplayString, type PropType } from 'vue'
 import {
   crosshair,
   type ChartTheme,
@@ -103,7 +103,7 @@ export const ChartLegend = defineComponent({
               style: { backgroundColor: item.color },
               'aria-hidden': 'true',
             }),
-            h('span', item.label),
+            h('span', null, toDisplayString(item.label)),
           ]),
         ),
       )
