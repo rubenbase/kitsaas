@@ -1,5 +1,5 @@
 import type { RouteSectionProps } from '@solidjs/router'
-import { useLocation } from '@solidjs/router'
+import { defineRoutes, useLocation } from '@solidjs/router'
 import { componentDocs } from 'virtual:component-docs'
 import {
   For,
@@ -75,7 +75,7 @@ export function ComponentsLayout(props: RouteSectionProps) {
   )
 }
 
-export function ComponentsIndex() {
+function ComponentsIndex() {
   const first = componentCatalog[0]
 
   return (
@@ -133,7 +133,7 @@ export function ComponentsIndex() {
   )
 }
 
-export function ComponentDetailPage(props: { entry: ComponentEntry }) {
+function ComponentDetailPage(props: { entry: ComponentEntry }) {
   const [framework, setFramework] = useTargetFramework()
   const [demoSource, setDemoSource] = createSignal<string | null>(null)
   const [registryItem, setRegistryItem] = createSignal<RegistryItemJson | null>(
@@ -445,7 +445,7 @@ export function ComponentDetailPage(props: { entry: ComponentEntry }) {
   )
 }
 
-export function ComponentNotFound() {
+function ComponentNotFound() {
   return (
     <div class="mx-auto w-full max-w-[780px] px-8 py-10 max-md:px-4 max-md:py-6">
       <p class="text-[11px] uppercase tracking-[0.08em] text-faint">404</p>
@@ -462,7 +462,12 @@ export function ComponentNotFound() {
   )
 }
 
-export const componentChildRoutes = componentCatalog.map((entry) => ({
-  path: `/${entry.slug}`,
-  component: () => <ComponentDetailPage entry={entry} />,
-}))
+export default defineRoutes([
+  { path: '/', component: ComponentsIndex },
+  ...componentCatalog.map((entry) => ({
+    path: `/${entry.slug}`,
+    preload: () => void entry.Demo.preload(),
+    component: () => <ComponentDetailPage entry={entry} />,
+  })),
+  { path: '*404', component: ComponentNotFound },
+])

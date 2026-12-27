@@ -1,5 +1,5 @@
 import type { JSX } from '@solidjs/web'
-import { For, createSignal } from 'solid-js'
+import { Errored, For, Loading, createSignal, lazy } from 'solid-js'
 
 import { CheckIcon } from '#/components/icons'
 import { Avatar, AvatarFallback } from '#/components/ui/avatar'
@@ -54,7 +54,6 @@ import {
   SliderValue,
 } from '#/components/ui/slider'
 import { Switch, SwitchThumb } from '#/components/ui/switch'
-import { AreaInteractiveChart } from '#/routes/charts/chart-visuals'
 
 const roles = [
   { value: 'owner', label: 'Owner' },
@@ -341,8 +340,22 @@ function RatingCell() {
   )
 }
 
+const TrafficChart = lazy(async () => ({
+  default: (await import('#/routes/charts/chart-visuals')).AreaInteractiveChart,
+}))
+
+function TrafficCell() {
+  return (
+    <Errored fallback={<p class="grid min-h-[365px] place-items-center text-muted">This chart did not load.</p>}>
+      <Loading fallback={<div class="min-h-[365px]" />}>
+        <TrafficChart />
+      </Loading>
+    </Errored>
+  )
+}
+
 const cells: { area: string; title: string; body: () => JSX.Element }[] = [
-  { area: 'traffic', title: 'Traffic', body: () => <AreaInteractiveChart /> },
+  { area: 'traffic', title: 'Traffic', body: () => <TrafficCell /> },
   { area: 'team', title: 'Team', body: () => <TeamCell /> },
   { area: 'plan', title: 'Plan', body: () => <PlanCell /> },
   { area: 'calendar', title: 'Next release', body: () => <Calendar defaultValue="2026-10-16" /> },

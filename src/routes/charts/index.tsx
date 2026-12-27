@@ -1,12 +1,28 @@
 import type { RouteSectionProps } from '@solidjs/router'
-import { useLocation } from '@solidjs/router'
+import { defineRoutes, useLocation } from '@solidjs/router'
 import { For } from 'solid-js'
 
 import { ArrowRightIcon } from '#/components/icons'
 import { SidebarLayout, type SidebarSection } from '#/components/sidebar-layout'
 import { DocArticle, DocInstallTerminal, DocSection } from '#/docs'
 
-import { catalog, categoryMeta, chartGroups, type ChartKind } from './chart-page'
+import {
+  AreaChartsPage,
+  BarChartsPage,
+  FunnelChartsPage,
+  GaugeChartsPage,
+  HeatmapChartsPage,
+  LineChartsPage,
+  PieChartsPage,
+  RadarChartsPage,
+  RadialChartsPage,
+  SankeyChartsPage,
+  ScatterChartsPage,
+  catalog,
+  categoryMeta,
+  chartGroups,
+  type ChartKind,
+} from './chart-page'
 
 /**
  * Charts use the same left sidebar as Components, grouped by `chartGroups`, so
@@ -42,7 +58,7 @@ export function ChartsLayout(props: RouteSectionProps) {
 const chartTypeCount = chartGroups.reduce((n, group) => n + group.kinds.length, 0)
 const exampleCount = Object.values(catalog).reduce((n, items) => n + items.length, 0)
 
-export function ChartsIndex() {
+function ChartsIndex() {
   const first = chartGroups[0]?.kinds[0]
 
   return (
@@ -106,3 +122,18 @@ export function ChartsIndex() {
     </DocArticle>
   )
 }
+
+export default defineRoutes([
+  { path: '/', component: ChartsIndex },
+  { path: '/area', component: AreaChartsPage },
+  { path: '/bar', component: BarChartsPage },
+  { path: '/line', component: LineChartsPage },
+  { path: '/pie', component: PieChartsPage },
+  { path: '/radar', component: RadarChartsPage },
+  { path: '/radial', component: RadialChartsPage },
+  { path: '/scatter', component: ScatterChartsPage },
+  { path: '/heatmap', component: HeatmapChartsPage },
+  { path: '/funnel', component: FunnelChartsPage },
+  { path: '/sankey', component: SankeyChartsPage },
+  { path: '/gauge', component: GaugeChartsPage },
+])
