@@ -16,7 +16,7 @@ const isProduction = process.env.WORKERS_CI_BRANCH === "main";
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
-  build: { cssCodeSplit: false },
+  build: { cssCodeSplit: false, modulePreload: false },
   optimizeDeps: { exclude: ["@ui-sdk/core"] },
   plugins: [componentDocs(), tailwindcss(), solid()],
   define: {

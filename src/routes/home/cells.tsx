@@ -1,5 +1,5 @@
 import type { JSX } from '@solidjs/web'
-import { For, Loading, createSignal, lazy } from 'solid-js'
+import { Errored, For, Loading, createSignal, lazy } from 'solid-js'
 
 import { CheckIcon } from '#/components/icons'
 import { Avatar, AvatarFallback } from '#/components/ui/avatar'
@@ -346,9 +346,11 @@ const TrafficChart = lazy(async () => ({
 
 function TrafficCell() {
   return (
-    <Loading fallback={<div class="min-h-[365px]" />}>
-      <TrafficChart />
-    </Loading>
+    <Errored fallback={<p class="grid min-h-[365px] place-items-center text-muted">This chart did not load.</p>}>
+      <Loading fallback={<div class="min-h-[365px]" />}>
+        <TrafficChart />
+      </Loading>
+    </Errored>
   )
 }
 
