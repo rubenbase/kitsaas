@@ -1,6 +1,6 @@
 import type { JSX } from '@solidjs/web'
 import { useLocation } from '@solidjs/router'
-import { For, createEffect, createSignal, onSettled } from 'solid-js'
+import { Errored, For, createEffect, createSignal, onSettled } from 'solid-js'
 
 import { KitsaasMark } from '#/components/logo'
 import { showDevOnly } from '#/env'
@@ -20,9 +20,27 @@ export function AppShell(props: { children: JSX.Element }) {
       <Header />
 
       <div class="flex min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden rounded-t-[10px] rounded-b-[14px] bg-background shadow-raised supports-[font:-apple-system-body]:rounded-b-[18px]">
-        {props.children}
+        <Errored fallback={(error) => <LoadFailedPage error={error()} />}>{props.children}</Errored>
       </div>
     </div>
+  )
+}
+
+function LoadFailedPage(props: { error: unknown }) {
+  onSettled(() => reportError(props.error))
+
+  return (
+    <PageLayout>
+      <PageContent class="pt-16 max-md:pt-8">
+        <h1 class="text-[22px] leading-7 tracking-[-0.02em] [font-weight:530]">
+          This page did not load
+        </h1>
+        <p class="mt-2 text-muted">Check your connection, then reload.</p>
+        <Button variant="neutral" class="mt-5" onClick={() => window.location.reload()}>
+          Reload
+        </Button>
+      </PageContent>
+    </PageLayout>
   )
 }
 
